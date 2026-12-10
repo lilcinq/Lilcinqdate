@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LILCINQ | Private Invitation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+body { background:#0a0a0a; color:#f5eeda; font-family:'Inter', sans-serif; margin:0; text-align:center; overflow-x:hidden; }
+.box { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:28px 20px; background: radial-gradient(circle at 50% 0%, #1a170e 0%, #0a0a0a 60%); position:relative; overflow:hidden; }
+.top-label { font-size:11px; letter-spacing:4px; color:#c9a24b; text-transform:uppercase; position:relative; z-index:2; }
+.gold-line { width:60px; height:1px; background:#c9a24b; margin:16px auto; position:relative; z-index:2; }
+h1 { font-family:'Playfair Display', serif; font-size:36px; color:#f5eeda; margin:10px 0; line-height:1.1; font-weight:700; position:relative; z-index:2; }
+h1 span { color:#c9a24b; font-style:italic; }
+p { font-size:17px; line-height:1.6; max-width:430px; color:#d8d0bd; position:relative; z-index:2; }
+input, textarea, select { padding:15px; font-size:16px; border:1px solid #c9a24b; border-radius:10px; width:290px; background:#111; color:#fff; outline:none; }
+textarea { height:85px; }
+button { border:none; padding:15px 30px; border-radius:100px; font-size:16px; font-weight:600; cursor:pointer; margin:8px; transition:0.2s; position:relative; z-index:2; }
+.goldBtn { background:linear-gradient(135deg,#d4af37,#b8860b); color:#000; box-shadow:0 10px 30px rgba(212,175,55,0.3); }
+.greenBtn { background:#25D366; color:#fff; }
+.whiteBtn { background:transparent; color:#f5eeda; border:1px solid #444; }
+.beachBtn { background:#111; color:#f5eeda; border:1px solid #333; }
+.beachBtn.selected { background:#c9a24b; color:#000; border-color:#c9a24b; }
+.card { border:1px solid #2a2516; background:rgba(0,0,0,0.6); border-radius:20px; padding:28px 20px; max-width:440px; width:100%; position:relative; z-index:2; backdrop-filter:blur(5px); }
+.lux-icon { font-size:42px; position:relative; z-index:2; }
+label { font-size:12px; letter-spacing:2px; color:#c9a24b; text-transform:uppercase; margin-top:16px; display:block; }
+.small { font-size:13px; color:#888; }
+/* LOVE EMOJIS EVERYWHERE - FIRST PAGE */
+.love-bg { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:1; }
+.love-emoji { position:absolute; animation: floatLove 6s ease-in-out infinite; opacity:0.9; }
+@keyframes floatLove { 0%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-18px) rotate(10deg); } 100%{ transform:translateY(0) rotate(0deg); } }
+@keyframes fallLove { 0%{ transform:translateY(-30px) rotate(0deg); opacity:0; } 10%{ opacity:1; } 100%{ transform:translateY(110vh) rotate(360deg); opacity:0; } }
+.falling { position:absolute; top:-30px; animation: fallLove linear infinite; }
+.love-row { font-size:28px; letter-spacing:8px; margin:10px 0; position:relative; z-index:2; }
+</style>
+</head>
+<body>
+
+<!-- 1. LOCK - LOVE EVERYWHERE -->
+<div id="lockBox" class="box">
+  <!-- Floating love emojis background -->
+  <div class="love-bg" id="loveBg"></div>
+
+  <div class="top-label">Lilcinq • Private • Mombasa</div>
+  <div class="love-row">❤️ 💖 💘 💕 💓 💞 💗 ❤️</div>
+  <div class="gold-line"></div>
+  <div class="lux-icon">💌 ✨ 💌</div>
+  <h1>FOR HER <span>ONLY</span> 💖</h1>
+  <p>💕 This invitation is sealed with love. 💕<br>Only one person holds the key. 🔑❤️</p>
+
+  <div class="love-row" style="font-size:20px;">💘 💝 💖 💓 💞 💗 💕 💘</div>
+
+  <div class="card">
+    <p class="small">💖 ENTER PASSCODE 💖</p>
+    <p style="font-size:28px; margin:5px 0;">❤️ 💘 ❤️</p>
+    <input id="passInput" type="text" placeholder="•••••••" autocomplete="off">
+    <br><br><button class="goldBtn" onclick="checkPass()">UNSEAL INVITATION 💌 →</button>
+    <p id="passError" style="color:#ff5c5c; display:none; font-weight:bold;">ACCESS DENIED 💔 🚨<br>Strictly lilcinq — lowercase only.</p>
+    <p class="small">Hint: His name 💕 All lowercase. No space. 💖</p>
+    <p style="font-size:22px;">💕 💖 💘 💓 💞</p>
+  </div>
+
+  <div class="love-row">❤️‍🔥 💖 💘 💕 💓 💞 💗 ❤️‍🔥</div>
+  <p class="small">Made with ❤️ by Cinq • For the only girl who knows the code 💘</p>
+  <div class="love-row" style="font-size:18px;">💌 💖 💕 💘 💝 💓 💞 💗 💖 💌</div>
+</div>
+
+<!-- 2. HOW WAS YOUR DAY -->
+<div id="dayBox" class="box" style="display:none;">
+  <div class="top-label">Chapter 01 — You 💖</div>
+  <div class="gold-line"></div>
+  <p>Welcome. It's Cinq. 💘</p>
+  <h1>Before anything else,<br><span>how was your day? 💕</span></h1>
+  <div class="card">
+    <button class="goldBtn" onclick="pickDay('good')">😍 GOOD — Tell me why</button><br>
+    <button class="whiteBtn" onclick="pickDay('bad')">🥺 BAD — Tell me why</button>
+  </div>
+</div>
+
+<!-- 3a. IF GOOD -->
+<div id="goodBox" class="box" style="display:none;">
+  <div class="top-label">Chapter 01 — Good Day 💖</div>
+  <div class="gold-line"></div>
+  <h1>Good looks <span>good on you. 💕</span></h1>
+  <p><b>Tell me why it was good?</b><br>What made you smile today?</p>
+  <div class="card">
+    <textarea id="goodReason" placeholder="Tell me in your own words... 💖"></textarea>
+    <br><button class="goldBtn" onclick="submitGood()">Continue 💘 →</button>
+    <p id="goodReply" style="color:#c9a24b; font-weight:bold;"></p>
+    <button id="goodNext" class="goldBtn" style="display:none;" onclick="goToQuestion()">Next Chapter 💕 →</button>
+  </div>
+</div>
+
+<!-- 3b. IF BAD -->
+<div id="badBox" class="box" style="display:none;">
+  <div class="top-label">Chapter 01 — Hard Day 💔</div>
+  <div class="gold-line"></div>
+  <h1>Then let me <span>make it better. 💖</span></h1>
+  <p><b>Tell me why it was bad?</b><br>I'm listening. Properly.</p>
+  <div class="card">
+    <textarea id="badReason" placeholder="Tell me in your own words... 💕"></textarea>
+    <br><button class="goldBtn" onclick="submitBad()">Continue 💘 →</button>
+    <p id="badReply" style="color:#c9a24b; font-weight:bold;"></p>
+    <button id="badNext" class="goldBtn" style="display:none;" onclick="goToQuestion()">Next Chapter 💕 →</button>
+  </div>
+</div>
+
+<!-- 4. ARE YOU INTERESTED -->
+<div id="mainBox" class="box" style="display:none;">
+  <div class="top-label">Chapter 02 — The Question 💘</div>
+  <div class="gold-line"></div>
+  <h1>Are you <span>interested</span> in me? 💖</h1>
+  <p>Not as a friend. For real.<br>I built this whole place just to ask you properly. 💕</p>
+  <div class="card">
+    <button id="yesBtn" class="goldBtn" onclick="goToBeach()">YES 😍💖</button>
+    <button id="noBtn" class="whiteBtn" onclick="tryToSayNo()">NO 🙈</button>
+    <p id="noText" style="color:#c9a24b; font-weight:bold;"></p>
+  </div>
+</div>
+
+<!-- 5. DO YOU WANT TO GO TO BEACH -->
+<div id="beachBox" class="box" style="display:none;">
+  <div class="top-label">Chapter 03 — The Date 🏖️💖</div>
+  <div class="gold-line"></div>
+  <h1>Do you want to go to the <span>beach</span> with me this weekend? 💕</h1>
+  <p>Just us. No crowd. No noise.<br>Your choice, your rules.</p>
+  <div class="card">
+    <button class="goldBtn" onclick="beachYes()">YES, LET'S GO 😍💖</button><br>
+    <button class="whiteBtn" onclick="beachNo()">NOT THIS WEEKEND 🥺</button>
+  </div>
+</div>
+
+<!-- 6a. IF YES - DAY + TIME + MESSAGE -->
+<div id="beachYesBox" class="box" style="display:none;">
+  <div class="top-label">Chapter 03 — You Choose 💖</div>
+  <div class="gold-line"></div>
+  <h1>You choose. <span>I follow. 💕</span></h1>
+  <p>I won't force my time on you.</p>
+  <div class="card">
+    <label>What Day?</label>
+    <select id="beachDay">
+      <option value="Saturday">Saturday</option>
+      <option value="Sunday">Sunday</option>
+      <option value="Not sure yet">Not sure yet</option>
+    </select>
+    <label>What Time?</label>
+    <select id="beachTime">
+      <option value="Morning - 10am">Morning — 10am</option>
+      <option value="Afternoon - 2pm">Afternoon — 2pm</option>
+      <option value="Sunset - 4pm">Sunset — 4pm (My Favourite 💖)</option>
+      <option value="Evening - 6pm">Evening — 6pm</option>
+    </select>
+    <label>Tell Me Anything — In Your Own Words 💕</label>
+    <textarea id="beachMsg" placeholder="e.g. Saturday is good but I have to be home by 7pm... 💖"></textarea>
+    <br><button class="goldBtn" onclick="submitBeach()">Continue 💘 →</button>
+    <p id="beachReply" style="color:#c9a24b; font-weight:bold;"></p>
+    <button id="beachNext" class="goldBtn" style="display:none;" onclick="goToBeachChoice()">Choose Beach 🏖️💖 →</button>
+  </div>
+</div>
+
+<!-- 6b. WHAT BEACH? -->
+<div id="whichBeachBox" class="box" style="display:none;">
+  <div class="top-label">Chapter 03 — The Place 💖</div>
+  <div class="gold-line"></div>
+  <h1>What <span>beach</span> do you want? 💕</h1>
+  <p>Pick your luxury. Or name your own.</p>
+  <div class="card">
+    <button class="beachBtn" onclick="pickBeach(this,'Shanzu Beach')">Shanzu 💖</button>
+    <button class="beachBtn" onclick="pickBeach(this,'Pirates Beach')">Pirates 💘</button><br>
+    <button class="beachBtn" onclick="pickBeach(this,'Bamburi Beach')">Bamburi 💕</button>
+    <button class="beachBtn" onclick="pickBeach(this,'Nyali Beach')">Nyali 💖</button><br>
+    <button class="beachBtn" onclick="pickBeach(this,'Diani Beach')">Diani ✨💖</button>
+    <button class="beachBtn" onclick="pickBeach(this,'Other')">Other... 💭💖</button>
+    <div id="otherBeachWrap" style="display:none; margin-top:10px;">
+      <input id="otherBeachInput" type="text" placeholder="Type which beach... 💕">
+    </div>
+    <br><button class="goldBtn" onclick="submitBeachChoice()">Lock Our Date 💘 →</button>
+  </div>
+</div>
+
+<!-- 6c. IF NO BEACH - WHY -->
+<div id="beachNoBox" class="box" style="display:none;">
+  <div class="top-label">Chapter 03 — Not This Weekend 💔</div>
+  <div class="gold-line"></div>
+  <h1>No pressure. <span>Ever. 💖</span></h1>
+  <p><b>Tell me why not this weekend?</b></p>
+  <div class="card">
+    <textarea id="notFreeReason" placeholder="Tell me... 💕"></textarea>
+    <br><button class="goldBtn" onclick="submitNotFree()">Continue 💘 →</button>
+    <p id="notFreeReply" style="color:#c9a24b; font-weight:bold;"></p>
+    <button id="notFreeNext" class="goldBtn" style="display:none;" onclick="showAltPlan()">Continue 💕 →</button>
+  </div>
+</div>
+
+<!-- 7a. FINAL YES -->
+<div id="finalYesBox" class="box" style="display:none;">
+  <div class="top-label">Lilcinq • Confirmed 💖</div>
+  <div class="gold-line"></div>
+  <div class="lux-icon">💖✦💖</div>
+  <h1>IT'S A <span>DATE. 💘</span></h1>
+  <div class="card">
+    <p id="finalYesText"></p>
+    <p class="small">Just us. No boys. No noise. Just you, me, and the ocean. 💕</p>
+    <button class="greenBtn" onclick="sendYesToWhatsApp()">SEND MY ANSWERS TO CINQ ON WHATSAPP 💬💖 →</button>
+    <p class="small">Tap it — your answers go straight to me. Just press SEND. 💘</p>
+  </div>
+</div>
+
+<!-- 7b. ALT PLAN -->
+<div id="altBox" class="box" style="display:none;">
+  <div class="top-label">Lilcinq • We'll Wait 💖</div>
+  <div class="gold-line"></div>
+  <h1>We'll wait for <span>your day. 💕</span></h1>
+  <div class="card">
+    <p>When you're free, you tell me. I'll be waiting.<br>We will still do our beach date — just on YOUR day. 💖</p>
+    <button class="greenBtn" onclick="sendNoToWhatsApp()">SEND MY ANSWERS TO CINQ ON WHATSAPP 💬💖 →</button>
+  </div>
+</div>
+
+<script>
+let myNumber = "254745176638";
+let allAnswers = { dayStatus: "", dayReason: "", interested: "YES", beachDay: "", beachTime: "", beachMsg: "", beachChoice: "", notFreeReason: "" };
+
+// LOVE EMOJIS EVERYWHERE ON FIRST PAGE
+let loveEmojis = ["❤️","💖","💘","💕","💓","💞","💗","💝","❤️‍🔥","💌"];
+let loveBg = document.getElementById('loveBg');
+for(let i=0; i<40; i++){
+  let s = document.createElement('div');
+  s.className = 'love-emoji';
+  s.innerText = loveEmojis[Math.floor(Math.random()*loveEmojis.length)];
+  s.style.left = Math.random()*100 + '%';
+  s.style.top = Math.random()*100 + '%';
+  s.style.fontSize = (16 + Math.random()*22) + 'px';
+  s.style.animationDelay = (Math.random()*3) + 's';
+  s.style.opacity = 0.4 + Math.random()*0.5;
+  loveBg.appendChild(s);
+  // Falling ones too
+  if(i < 15){
+    let f = document.createElement('div');
+    f.className = 'falling';
+    f.innerText = loveEmojis[Math.floor(Math.random()*loveEmojis.length)];
+    f.style.left = Math.random()*100 + '%';
+    f.style.fontSize = (14 + Math.random()*18) + 'px';
+    f.style.animationDuration = (4 + Math.random()*4) + 's';
+    f.style.animationDelay = (Math.random()*4) + 's';
+    loveBg.appendChild(f);
+  }
+}
+function playAlarm(){
+  try{
+    let ctx = new (window.AudioContext || window.webkitAudioContext)();
+    for(let i=0; i<3; i++){
+      let osc = ctx.createOscillator(); let gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'square'; osc.frequency.value = 880;
+      let start = ctx.currentTime + (i * 0.35);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.5, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
+      osc.start(start); osc.stop(start + 0.32);
+    }
+  }catch(e){}
+}
+function checkPass(){
+  let pass = document.getElementById('passInput').value;
+  if(pass === 'lilcinq'){
+    document.getElementById('lockBox').style.display='none';
+    document.getElementById('dayBox').style.display='flex';
+  } else {
+    playAlarm();
+    document.getElementById('passError').style.display='block';
+    document.getElementById('passInput').value='';
+  }
+}
+function pickDay(type){
+  allAnswers.dayStatus = type;
+  document.getElementById('dayBox').style.display='none';
+  if(type === 'good'){ document.getElementById('goodBox').style.display='flex'; }
+  else { document.getElementById('badBox').style.display='flex'; }
+}
+function submitGood(){
+  let r = document.getElementById('goodReason').value.trim();
+  if(r === ''){ alert('Tell me why it was good first 💖'); return; }
+  allAnswers.dayReason = r;
+  document.getElementById('goodReply').innerText = 'Beautiful. "' + r + '" — You deserve more days like that. 💖';
+  document.getElementById('goodNext').style.display='inline-block';
+}
+function submitBad(){
+  let r = document.getElementById('badReason').value.trim();
+  if(r === ''){ alert('Tell me why it was bad, I want to listen 💕'); return; }
+  allAnswers.dayReason = r;
+  document.getElementById('badReply').innerText = 'I\'m sorry it was bad because "' + r + '". Let me make you smile now. 💖';
+  document.getElementById('badNext').style.display='inline-block';
+}
+function goToQuestion(){
+  document.getElementById('goodBox').style.display='none';
+  document.getElementById('badBox').style.display='none';
+  document.getElementById('mainBox').style.display='flex';
+}
+let noCount = 0;
+let noMessages = ["Are you sure? 🥺💖","Really sure? 💕","Think again... 💘","The NO button is shy 💖","You can't catch it 😂💕","Just press YES already 💖"];
+function tryToSayNo(){
+  noCount++;
+  document.getElementById('noText').innerText = noMessages[noCount % noMessages.length];
+  let btn = document.getElementById('noBtn');
+  btn.style.position = 'absolute';
+  btn.style.left = Math.random()*70 + '%';
+  btn.style.top = Math.random()*70 + '%';
+  document.getElementById('yesBtn').style.fontSize = (20 + noCount*4) + 'px';
+}
+function goToBeach(){
+  document.getElementById('mainBox').style.display='none';
+  document.getElementById('beachBox').style.display='flex';
+}
+function beachYes(){
+  document.getElementById('beachBox').style.display='none';
+  document.getElementById('beachYesBox').style.display='flex';
+}
+function beachNo(){
+  document.getElementById('beachBox').style.display='none';
+  document.getElementById('beachNoBox').style.display='flex';
+}
+function submitBeach(){
+  let day = document.getElementById('beachDay').value;
+  let time = document.getElementById('beachTime').value;
+  let msg = document.getElementById('beachMsg').value.trim();
+  if(msg === ''){ alert('Tell me anything in your own words first 💖 - even just "okay"'); return; }
+  allAnswers.beachDay = day; allAnswers.beachTime = time; allAnswers.beachMsg = msg;
+  document.getElementById('beachReply').innerText = 'Noted. ' + day + ' at ' + time + '. 💖';
+  document.getElementById('beachNext').style.display='inline-block';
+}
+function goToBeachChoice(){
+  document.getElementById('beachYesBox').style.display='none';
+  document.getElementById('whichBeachBox').style.display='flex';
+}
+let chosenBeach = '';
+function pickBeach(btn, name){
+  chosenBeach = name;
+  document.querySelectorAll('.beachBtn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  if(name === 'Other'){ document.getElementById('otherBeachWrap').style.display='block'; }
+  else { document.getElementById('otherBeachWrap').style.display='none'; }
+}
+function submitBeachChoice(){
+  if(chosenBeach === ''){ alert('Pick a beach first 💖'); return; }
+  let finalBeach = chosenBeach;
+  if(chosenBeach === 'Other'){
+    let other = document.getElementById('otherBeachInput').value.trim();
+    if(other === ''){ alert('Type which beach you want 💖'); return; }
+    finalBeach = other;
+  }
+  allAnswers.beachChoice = finalBeach;
+  document.getElementById('whichBeachBox').style.display='none';
+  document.getElementById('finalYesText').innerHTML = '<b style="color:#c9a24b;">' + finalBeach + ', Mombasa 💖</b><br><b>' + allAnswers.beachDay + '</b> • <b>' + allAnswers.beachTime + '</b><br><br><i>"' + allAnswers.beachMsg + '" 💕</i>';
+  document.getElementById('finalYesBox').style.display='flex';
+}
+function submitNotFree(){
+  let r = document.getElementById('notFreeReason').value.trim();
+  if(r === ''){ alert('Tell me why you are busy 💖'); return; }
+  allAnswers.notFreeReason = r;
+  document.getElementById('notFreeReply').innerText = 'Understood — "' + r + '". No pressure. We will do it when YOU are free. 💖';
+  document.getElementById('notFreeNext').style.display='inline-block';
+}
+function showAltPlan(){
+  document.getElementById('beachNoBox').style.display='none';
+  document.getElementById('altBox').style.display='flex';
+}
+function sendYesToWhatsApp(){
+  let text = "Hi Cinq ❤️💖 I did your website! [LUXURY EDITION]\n\n" +
+  "How was my day? " + allAnswers.dayStatus.toUpperCase() + " 💕\n" +
+  "Why? " + allAnswers.dayReason + "\n\n" +
+  "Am I interested in you? YES 😍💖\n\n" +
+  "Do I want beach this weekend? YES 💘\n" +
+  "Day: " + allAnswers.beachDay + "\n" +
+  "Time: " + allAnswers.beachTime + "\n" +
+  "Beach I want: " + allAnswers.beachChoice + " 🏖️💖\n" +
+  "My message: " + allAnswers.beachMsg + "\n\n" +
+  "It's a date! ✨💖";
+  window.open("https://wa.me/" + myNumber + "?text=" + encodeURIComponent(text), "_blank");
+}
+function sendNoToWhatsApp(){
+  let text = "Hi Cinq ❤️💖 I did your website! [LUXURY EDITION]\n\n" +
+  "How was my day? " + allAnswers.dayStatus.toUpperCase() + " 💕\n" +
+  "Why? " + allAnswers.dayReason + "\n\n" +
+  "Am I interested in you? YES 😍💖\n\n" +
+  "Do I want beach this weekend? NO, not this weekend 🥺💔\n" +
+  "Why not? " + allAnswers.notFreeReason + "\n\n" +
+  "We will do it when I am free ❤️💖";
+  window.open("https://wa.me/" + myNumber + "?text=" + encodeURIComponent(text), "_blank");
+}
+document.getElementById('passInput').addEventListener('keypress', function(e){ if(e.key==='Enter'){ checkPass(); } });
+</script>
+</body>
+</html>
